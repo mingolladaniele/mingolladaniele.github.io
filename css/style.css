@@ -341,3 +341,25 @@ a:focus-visible {
 .projects-more a:hover {
   color: var(--color-accent);
 }
+
+/* Legal pages (privacy, terms) */
+.legal-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.legal-updated {
+  margin: 0 0 2rem;
+  font-size: 0.8125rem;
+  color: var(--color-ink-2);
+}
+
+.legal h2 {
+  margin-top: 2rem;
+}
+
+.legal .list-plain {
+  margin-bottom: 1rem;
+}
