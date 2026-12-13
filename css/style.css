@@ -207,6 +207,8 @@ main:focus {
 /* Sections */
 main section + section {
   margin-top: var(--space-section);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-rule);
 }
 
 .section-label {
@@ -243,8 +245,12 @@ main section + section {
   letter-spacing: -0.01em;
 }
 
-.intro-proof {
-  margin: 0;
+.intro-lead + .intro-proofs {
+  margin-top: 1.25rem;
+}
+
+.intro-proofs > li:last-child {
+  margin-bottom: 0;
 }
 
 /* Shared list rows */
@@ -278,78 +284,67 @@ main section + section {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--color-rule);
 }
 
-.talk-list > li,
-.work-list > li,
-.project-list > li,
-.contact-rows > li {
-  border-bottom: 1px solid var(--color-rule);
-}
-
-.talk-list > li,
 .work-list > li,
 .contact-rows > li {
-  padding: 0.75rem 0;
+  padding: 0.3125rem 0;
 }
 
-/* Talks */
+.talk-list > li + li,
+.project-list > li + li {
+  margin-top: 0.75rem;
+}
+
+/* Talks: the venue is the proof, the talk title supports it */
 section:has(> .talk-list:empty) {
   display: none;
 }
 
-.talk-list > li {
+.talk-link {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.125rem 1.5rem;
-}
-
-.talk-title {
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 500;
-  line-height: 1.4;
+  gap: 0.125rem;
+  padding: 0.375rem 0;
   color: var(--color-ink);
   text-decoration: none;
-  overflow-wrap: anywhere;
 }
 
-:root[data-type="serif"] .talk-title {
-  font-size: 1.125rem;
-  line-height: 1.35;
-}
-
-.talk-title:hover {
-  color: var(--color-accent);
-  text-decoration: underline;
+.talk-link:hover {
+  color: var(--color-ink);
 }
 
 .talk-venue {
-  font-size: 0.875rem;
-  color: var(--color-ink-2);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  transition: color 150ms var(--ease-out);
 }
 
-.talk-note {
+:root[data-type="sans"] .talk-venue {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.talk-title {
   font-size: 0.9375rem;
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--color-ink-2);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
-@media (min-width: 40rem) {
-  .talk-list > li {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
-  }
+.talk-link:hover .talk-venue,
+.talk-link:focus-visible .talk-venue {
+  color: var(--color-accent);
+}
 
-  .talk-venue {
-    max-width: 12rem;
-    text-align: right;
-  }
-
-  .talk-note {
-    grid-column: 1;
-  }
+.talk-link:hover .talk-arrow,
+.talk-link:focus-visible .talk-arrow {
+  opacity: 1;
+  transform: none;
 }
 
 /* Work */
@@ -387,7 +382,7 @@ a.work-org:hover {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.125rem 1rem;
   align-items: baseline;
-  padding: 0.75rem 0;
+  padding: 0.375rem 0;
   color: var(--color-ink);
   text-decoration: none;
 }
@@ -403,6 +398,7 @@ a.work-org:hover {
 }
 
 .project-arrow,
+.talk-arrow,
 .more-arrow {
   display: inline-block;
   width: 0.75em;
@@ -416,7 +412,8 @@ a.work-org:hover {
   stroke-linejoin: round;
 }
 
-.project-arrow {
+.project-arrow,
+.talk-arrow {
   opacity: 0;
   transform: translate(-3px, 3px);
   transition: opacity 150ms var(--ease-out), transform 200ms var(--ease-out);
@@ -547,4 +544,8 @@ a.work-org:hover {
 
 .legal .list-plain {
   margin-bottom: 1rem;
+}
+
+.nowrap {
+  white-space: nowrap;
 }

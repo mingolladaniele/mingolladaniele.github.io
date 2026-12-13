@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light">
-  <title>Home refresh, before and after</title>
+  <title>Home refresh, live vs v1 vs v2</title>
   <style>
     :root { color-scheme: light; --paper: #f7f5ef; --ink: #231f17; --ink-2: #5e5a52; --rule: #dbd7cf; --accent: #913e20; }
     * { box-sizing: border-box; }
@@ -20,6 +20,7 @@
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
     .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; }
     .grid.phones { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+    .grid.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
     figure { margin: 0; }
     figcaption { font-size: 0.875rem; color: var(--ink-2); margin-bottom: 0.5rem; }
     .shot { display: block; max-height: 70rem; overflow: auto; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
@@ -35,55 +36,64 @@
 
 <body>
   <main>
-    <h1>Home refresh, before and after</h1>
-    <p>Branch <code>ui/home-refresh</code>, local preview only. Light theme only: the dark theme, its toggle and its script are gone. Open the live page at <a href="../">the preview root</a>, the worst case at <a href="worst-case.html">worst-case.html</a>, the sans variant at <a href="../?type=sans">?type=sans</a>.</p>
+    <h1>Home refresh, live vs v1 vs v2</h1>
+    <p>Branch <code>ui/home-refresh</code>, local preview only, light theme only. v1 is commit <code>db16c74</code>; v2 applies round 2: venue first in Talks, the three proofs back under the pitch, projects ordered by relevance with stars only from 10 up, hairlines only between sections. Open the page at <a href="../">the preview root</a>, the worst case at <a href="worst-case.html">worst-case.html</a>, the sans variant at <a href="../?type=sans">?type=sans</a>.</p>
 
     <h2>Numbers</h2>
     <table>
       <thead>
-        <tr><th>Metric</th><th>Before (live)</th><th>After</th></tr>
+        <tr><th>Metric</th><th>Live</th><th>v1</th><th>v2</th></tr>
       </thead>
       <tbody>
-        <tr><td>h1 size</td><td>20.3px</td><td>48px desktop, 34.2px phone</td></tr>
-        <tr><td>Body size</td><td>19.2px</td><td>17px, lead 20.8px</td></tr>
-        <tr><td>Type ratio h1 to body</td><td>1.06</td><td>2.82 desktop, 2.01 phone</td></tr>
-        <tr><td>Text measure, desktop</td><td>642px, about 78 chars</td><td>544px, about 74 chars</td></tr>
-        <tr><td>Text measure, phone</td><td>345px, about 42 chars</td><td>350px, about 48 chars</td></tr>
-        <tr><td>Page height at 390x844</td><td>2627px</td><td>2427px</td></tr>
-        <tr><td>Page height at 1280x900</td><td>2028px</td><td>1952px</td></tr>
-        <tr><td>CLS, Slow 4G, no cache, 390 and 1440</td><td>0.0000 and 0.0000</td><td>0.0000 and 0.0000</td></tr>
-        <tr><td>Contrast, body text on paper</td><td>n/a</td><td>15.05:1</td></tr>
-        <tr><td>Contrast, secondary text, labels, stars</td><td>n/a</td><td>6.29:1</td></tr>
-        <tr><td>Contrast, accent links</td><td>n/a</td><td>6.61:1</td></tr>
-        <tr><td>Critique score, Nielsen 6 applicable heuristics</td><td>13/24</td><td>20/24</td></tr>
+        <tr><td>h1 size</td><td>20.3px</td><td>48px desktop, 34.2px phone</td><td>same as v1</td></tr>
+        <tr><td>Talks, venue vs title size</td><td>n/a</td><td>title 18px, venue 14px</td><td>venue 20px, title 15px</td></tr>
+        <tr><td>Proofs under the pitch</td><td>3</td><td>1</td><td>3, same links and events as live</td></tr>
+        <tr><td>Hairlines in main</td><td>n/a</td><td>22</td><td>4, one per section</td></tr>
+        <tr><td>Project order</td><td>one-mcp, minute, taskmaster, kindlegpt, focusdot</td><td>by stars</td><td>same as live, by relevance</td></tr>
+        <tr><td>Star counts shown</td><td>5</td><td>5</td><td>2 (43, 15), only from 10 up</td></tr>
+        <tr><td>Page height at 390x844</td><td>2627px</td><td>2427px</td><td>2429px</td></tr>
+        <tr><td>Page height at 1280x900</td><td>2028px</td><td>1952px</td><td>1932px</td></tr>
+        <tr><td>CLS, Slow 4G, no cache, 390 and 1440</td><td>0 and 0</td><td>0 and 0</td><td>0 and 0</td></tr>
+        <tr><td>Contrast, body and venues</td><td>n/a</td><td>15.05:1</td><td>15.05:1</td></tr>
+        <tr><td>Contrast, talk titles, descriptions, labels, stars</td><td>n/a</td><td>6.29:1</td><td>6.29:1</td></tr>
+        <tr><td>Contrast, accent links</td><td>n/a</td><td>6.61:1</td><td>6.61:1</td></tr>
+        <tr><td>Horizontal overflow at 320, 390, 1280, worst case included</td><td>n/a</td><td>none</td><td>none</td></tr>
       </tbody>
     </table>
 
     <h2>Desktop, 1280x900</h2>
-    <div class="grid">
+    <div class="grid three">
       <figure>
-        <figcaption>Before, live site</figcaption>
-        <div class="shot"><img src="shots/before-desktop-light.png" alt="Before, desktop" loading="lazy"></div>
+        <figcaption>Live site</figcaption>
+        <div class="shot"><img src="shots/before-desktop-light.png" alt="Live site, desktop" loading="lazy"></div>
       </figure>
       <figure>
-        <figcaption>After</figcaption>
-        <div class="shot"><img src="shots/after-desktop.png" alt="After, desktop" loading="lazy"></div>
+        <figcaption>v1, db16c74</figcaption>
+        <div class="shot"><img src="shots/after-desktop.png" alt="v1, desktop" loading="lazy"></div>
+      </figure>
+      <figure>
+        <figcaption>v2, round 2 fixes</figcaption>
+        <div class="shot"><img src="shots/after-v2-desktop.png" alt="v2, desktop" loading="lazy"></div>
       </figure>
     </div>
 
     <h2>Phone, 390x844</h2>
-    <div class="grid phones">
+    <div class="grid three">
       <figure>
-        <figcaption>Before, live site</figcaption>
-        <div class="shot"><img src="shots/before-phone-light.png" alt="Before, phone" loading="lazy"></div>
+        <figcaption>Live site</figcaption>
+        <div class="shot"><img src="shots/before-phone-light.png" alt="Live site, phone" loading="lazy"></div>
       </figure>
       <figure>
-        <figcaption>After</figcaption>
-        <div class="shot"><img src="shots/after-phone.png" alt="After, phone" loading="lazy"></div>
+        <figcaption>v1, db16c74</figcaption>
+        <div class="shot"><img src="shots/after-phone.png" alt="v1, phone" loading="lazy"></div>
+      </figure>
+      <figure>
+        <figcaption>v2, round 2 fixes</figcaption>
+        <div class="shot"><img src="shots/after-v2-phone.png" alt="v2, phone" loading="lazy"></div>
       </figure>
     </div>
 
-    <h2>Type variants, serif default and ?type=sans</h2>
+    <h2>Type variants (v1), serif default and ?type=sans</h2>
     <div class="grid">
       <figure>
         <figcaption>Serif display, desktop</figcaption>
@@ -105,24 +115,24 @@
       </figure>
     </div>
 
-    <h2>Worst case</h2>
-    <p>Long talk titles, a 3 line company name, 12 projects with 74 character slugs, a one letter slug, 0 and 99,999 stars, a missing description, mixed scripts, and a 63 character email. No horizontal overflow at 1280, 390 or 320px. With an empty talk list the whole section disappears.</p>
+    <h2>Worst case, v2</h2>
+    <p>A 63 character venue, a 150 character talk title, a one letter venue, a 60 character one-mcp style slug in the proofs, 12 projects with 74 character slugs, star counts from 0 to 99,999 (counts under 10 hidden), a missing description, mixed scripts, and a 63 character email. No horizontal overflow at 1280, 390 or 320px. With an empty talk list the whole section and its rule disappear.</p>
     <div class="grid phones">
       <figure>
         <figcaption>Worst case, 1280</figcaption>
-        <div class="shot"><img src="shots/worst-desktop.png" alt="Worst case, desktop" loading="lazy"></div>
+        <div class="shot"><img src="shots/worst-v2-desktop.png" alt="Worst case v2, desktop" loading="lazy"></div>
       </figure>
       <figure>
         <figcaption>Worst case, 390</figcaption>
-        <div class="shot"><img src="shots/worst-phone.png" alt="Worst case, phone" loading="lazy"></div>
+        <div class="shot"><img src="shots/worst-v2-phone.png" alt="Worst case v2, phone" loading="lazy"></div>
       </figure>
       <figure>
         <figcaption>Worst case, 320</figcaption>
-        <div class="shot"><img src="shots/worst-narrow.png" alt="Worst case, 320px" loading="lazy"></div>
+        <div class="shot"><img src="shots/worst-v2-narrow.png" alt="Worst case v2, 320px" loading="lazy"></div>
       </figure>
       <figure>
         <figcaption>Empty talks, 390</figcaption>
-        <div class="shot"><img src="shots/empty-phone.png" alt="Empty talks, phone" loading="lazy"></div>
+        <div class="shot"><img src="shots/worst-v2-empty-phone.png" alt="Empty talks v2, phone" loading="lazy"></div>
       </figure>
     </div>
 
@@ -148,7 +158,7 @@
       <li><a href="shots/ref-jhey.png">jhey.dev</a>: counter example, a lot of motion and color, kept out on purpose.</li>
     </ul>
 
-    <h2>Skills used</h2>
+    <h2>Skills used, v1</h2>
     <ul class="skills">
       <li>impeccable (SKILL.md, critique, critique-rubric): scored 13/24 before and 20/24 after; <code>impeccable detect</code> found the flat hierarchy (h1 1.06x body), a straggler word, cramped contact rows and a 1.6:1 hover state on the skip link, all fixed.</li>
       <li>impeccable craft-floor: star and arrow glyphs became authored SVGs; mono kept only for star counts; one restrained terracotta accent.</li>
@@ -157,6 +167,16 @@
       <li>make-interfaces-feel-better: whole project rows are block links with a hover arrow, so the project and header nav targets are 44px or taller; tabular numbers for stars; avatar outline at 10% black.</li>
       <li>break-ui: worst case page with the Demo, Worst case and Empty talks toggle; led to wrapping the venue column instead of nowrap and overflow-wrap on slugs and email.</li>
       <li>fix-layout-shift: CLS measured on Slow 4G with cache off at 390 and 1440, 0 before and 0 after; type variant set before first paint so the font never swaps after load.</li>
+    </ul>
+
+    <h2>Skills used, v2</h2>
+    <ul class="skills">
+      <li>impeccable layout: squint test put the venue first in each talk (serif 20px, ink) and the title second (sans 15px, secondary ink); rhythm now comes from spacing, 0.75rem between talks and projects, 0.3rem between work and contact rows, 2.5rem plus one rule between sections.</li>
+      <li>impeccable typeset: role scale kept to name, lead, venue, body, secondary, label; text-wrap pretty on talk titles; a nowrap on "to-do" removes the "to- / do" break at 390px.</li>
+      <li>impeccable craft-floor: contrast re-measured on every new role (venue 15.05:1, talk title 6.29:1); no eyebrow or decoration added; the talk arrow reuses the project arrow SVG.</li>
+      <li>make-interfaces-feel-better: each talk is one block link with a 61px hit area and the same hover arrow and color change as projects; borders kept only where they are structure, between sections.</li>
+      <li>break-ui: the worst case fixture was moved to the v2 markup with a long venue, a one letter venue and hidden small star counts, then checked at 320, 390 and 1280.</li>
+      <li>fix-layout-shift: CLS rerun on Slow 4G, cache off, 4x CPU on phone, at 390 and 1440 with hovers on a talk and a project: 0 shifts.</li>
     </ul>
   </main>
 </body>
