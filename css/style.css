@@ -239,18 +239,10 @@ main section + section {
 }
 
 .intro-lead {
-  margin: 0 0 1rem;
+  margin: 0;
   font-size: 1.3rem;
   line-height: 1.45;
   letter-spacing: -0.01em;
-}
-
-.intro-lead + .intro-proofs {
-  margin-top: 1.25rem;
-}
-
-.intro-proofs > li:last-child {
-  margin-bottom: 0;
 }
 
 /* Shared list rows */
