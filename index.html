@@ -1,28 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-type="serif">
 
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    document.documentElement.dataset.type = new URLSearchParams(location.search).get('type') === 'sans' ? 'sans' : 'serif';
+  </script>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f5ef">
   <link rel="preconnect" href="https://cloud.umami.is" crossorigin>
   <link rel="dns-prefetch" href="https://cloud.umami.is">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
     content="Senior AI Engineer at Kabilio. LLM agents and evals in production, MCP servers. Speaker at FOSDEM 2026.">
   <title>Daniele Mingolla - Senior AI Engineer</title>
   <link rel="canonical" href="https://danielemingolla.com/">
   <link rel="icon" href="/assets/images/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 
   <meta property="og:title" content="Daniele Mingolla - Senior AI Engineer">
   <meta property="og:description"
     content="Senior AI Engineer at Kabilio. LLM agents and evals in production, MCP servers. Speaker at FOSDEM 2026.">
-  <meta property="og:url" content="https://danielemingolla.com">
+  <meta property="og:url" content="https://danielemingolla.com/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://danielemingolla.com/assets/images/profile.png">
+  <meta property="og:site_name" content="Daniele Mingolla">
+  <meta property="og:image" content="https://danielemingolla.com/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Daniele Mingolla, Senior AI Engineer">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Daniele Mingolla - Senior AI Engineer">
   <meta name="twitter:description"
     content="Senior AI Engineer at Kabilio. LLM agents and evals in production, MCP servers. Speaker at FOSDEM 2026.">
-  <meta name="twitter:image" content="https://danielemingolla.com/assets/images/profile.png">
+  <meta name="twitter:image" content="https://danielemingolla.com/assets/images/og-card.png">
+  <meta name="twitter:image:alt" content="Daniele Mingolla, Senior AI Engineer">
 
   <script type="application/ld+json">
   {
@@ -51,14 +62,14 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="page">
     <header class="site-header">
-      <a class="site-identity" href="/">
+      <a class="site-identity" href="/" aria-label="Daniele Mingolla, home">
         <picture>
           <source srcset="./assets/images/profile.webp" type="image/webp">
           <img class="site-avatar" src="./assets/images/profile.png" alt="" width="40" height="40" fetchpriority="high">
         </picture>
-        <h1 class="site-name">Daniele Mingolla</h1>
       </a>
       <nav class="site-nav" aria-label="Primary">
         <a href="#projects" data-umami-event="nav_projects">Projects</a>
@@ -68,22 +79,38 @@
       </nav>
     </header>
 
-    <main>
-      <section id="about" aria-label="About">
+    <main id="main" tabindex="-1">
+      <section id="about" class="hero" aria-labelledby="hero-name">
+        <h1 id="hero-name" class="hero-name">Daniele Mingolla</h1>
         <p class="intro-lead">I build AI agents that take real, repetitive work off people's hands, and I care about the product as much as the code. Right now I do it for accounting teams at <a href="https://www.kabilio.es/">Kabilio</a>.</p>
-        <ul class="list-plain">
-          <li>Built <a href="https://github.com/OpenNebula/one-mcp" target="_blank" rel="noopener noreferrer"
-              data-umami-event="tldr_one_mcp">one-mcp</a> at OpenNebula, so AI assistants can run cloud infrastructure</li>
-          <li>Speaker at <a href="https://archive.fosdem.org/2026/schedule/event/7PAYWS-oneai_an_open-source_framework_for_managing_ai_models_at_scale/" target="_blank" rel="noopener noreferrer"
-              data-umami-event="tldr_fosdem">FOSDEM 2026</a> and <a href="https://www.youtube.com/watch?v=svADYhSbIB0" target="_blank" rel="noopener noreferrer"
-              data-umami-event="tldr_ose">Open Source Experience 2025</a></li>
-          <li>Host of <a href="https://youtube.com/playlist?list=PLbRm3DKxaXfgEn74JU5DS5XeX09s5ZRRw" target="_blank" rel="noopener noreferrer"
-              data-umami-event="tldr_podcast">yLearner</a>, an Italian podcast interviewing experts from other fields</li>
+        <p class="intro-proof">Built <a href="https://github.com/OpenNebula/one-mcp" target="_blank" rel="noopener noreferrer"
+            data-umami-event="tldr_one_mcp">one-mcp</a> at OpenNebula, so AI assistants can run cloud infrastructure.</p>
+      </section>
+
+      <section id="talks" aria-labelledby="talks-heading">
+        <h2 id="talks-heading" class="section-label">Talks and podcast</h2>
+        <ul class="talk-list">
+          <li>
+            <a class="talk-title" href="https://archive.fosdem.org/2026/schedule/event/7PAYWS-oneai_an_open-source_framework_for_managing_ai_models_at_scale/" target="_blank" rel="noopener noreferrer"
+              data-umami-event="tldr_fosdem">OneAI: An Open-Source Framework for Managing AI Models at Scale</a>
+            <span class="talk-venue">FOSDEM 2026</span>
+          </li>
+          <li>
+            <a class="talk-title" href="https://www.youtube.com/watch?v=svADYhSbIB0" target="_blank" rel="noopener noreferrer"
+              data-umami-event="tldr_ose">Enhancing AI-Assisted Cloud Management with Model Context Protocol</a>
+            <span class="talk-venue">Open Source Experience 2025</span>
+          </li>
+          <li>
+            <a class="talk-title" href="https://youtube.com/playlist?list=PLbRm3DKxaXfgEn74JU5DS5XeX09s5ZRRw" target="_blank" rel="noopener noreferrer"
+              data-umami-event="tldr_podcast">yLearner</a>
+            <span class="talk-venue">Podcast</span>
+            <span class="talk-note">Host of an Italian podcast interviewing experts from other fields.</span>
+          </li>
         </ul>
       </section>
 
       <section id="work" aria-labelledby="work-heading">
-        <h2 id="work-heading">Work</h2>
+        <h2 id="work-heading" class="section-label">Work</h2>
         <ul class="work-list">
           <li>
             <a class="work-org" href="https://www.kabilio.es/" target="_blank" rel="noopener noreferrer"
@@ -118,43 +145,58 @@
       </section>
 
       <section id="projects" aria-labelledby="projects-heading">
-        <h2 id="projects-heading">Open source projects</h2>
+        <h2 id="projects-heading" class="section-label">Open source projects</h2>
         <ul class="project-list">
           <li>
-            <a href="https://github.com/OpenNebula/one-mcp" target="_blank" rel="noopener noreferrer"
-              data-umami-event="project_click" data-umami-event-repo="one-mcp">one-mcp</a>
-            <span class="project-meta">Lets an AI assistant run and monitor cloud infrastructure on OpenNebula. <span class="project-stats">★ 7</span></span>
+            <a class="project-link" href="https://github.com/mingolladaniele/taskMaster-todoist-mcp" target="_blank" rel="noopener noreferrer"
+              data-umami-event="project_click" data-umami-event-repo="taskmaster-todoist-mcp">
+              <span class="project-title">taskmaster-todoist-mcp<svg class="project-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" /></svg></span>
+              <span class="project-stars"><svg class="star" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.2l1.75 3.6 3.95.55-2.87 2.77.7 3.93L8 11.2l-3.53 1.85.7-3.93L2.3 6.35l3.95-.55Z" /></svg><span class="visually-hidden">GitHub stars: </span>43</span>
+              <span class="project-desc">Lets an AI assistant read and update your Todoist to-do list.</span>
+            </a>
           </li>
           <li>
-            <a href="https://github.com/mingolladaniele/minute" target="_blank" rel="noopener noreferrer"
-              data-umami-event="project_click" data-umami-event-repo="minute">minute</a>
-            <span class="project-meta">Takes notes of your calls for you, privately on your own computer. <span class="project-stats">★ 3</span></span>
+            <a class="project-link" href="https://github.com/mingolladaniele/kindlegpt-notesenhancer" target="_blank" rel="noopener noreferrer"
+              data-umami-event="project_click" data-umami-event-repo="kindlegpt-notesenhancer">
+              <span class="project-title">kindlegpt-notesenhancer<svg class="project-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" /></svg></span>
+              <span class="project-stars"><svg class="star" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.2l1.75 3.6 3.95.55-2.87 2.77.7 3.93L8 11.2l-3.53 1.85.7-3.93L2.3 6.35l3.95-.55Z" /></svg><span class="visually-hidden">GitHub stars: </span>15</span>
+              <span class="project-desc">Turns your Kindle highlights into tidy notes, improved by AI.</span>
+            </a>
           </li>
           <li>
-            <a href="https://github.com/mingolladaniele/taskMaster-todoist-mcp" target="_blank" rel="noopener noreferrer"
-              data-umami-event="project_click" data-umami-event-repo="taskmaster-todoist-mcp">taskmaster-todoist-mcp</a>
-            <span class="project-meta">Lets an AI assistant read and update your Todoist to-do list. <span class="project-stats">★ 43</span></span>
+            <a class="project-link" href="https://github.com/OpenNebula/one-mcp" target="_blank" rel="noopener noreferrer"
+              data-umami-event="project_click" data-umami-event-repo="one-mcp">
+              <span class="project-title">one-mcp<svg class="project-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" /></svg></span>
+              <span class="project-stars"><svg class="star" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.2l1.75 3.6 3.95.55-2.87 2.77.7 3.93L8 11.2l-3.53 1.85.7-3.93L2.3 6.35l3.95-.55Z" /></svg><span class="visually-hidden">GitHub stars: </span>7</span>
+              <span class="project-desc">Lets an AI assistant run and monitor cloud infrastructure on OpenNebula.</span>
+            </a>
           </li>
           <li>
-            <a href="https://github.com/mingolladaniele/kindlegpt-notesenhancer" target="_blank" rel="noopener noreferrer"
-              data-umami-event="project_click" data-umami-event-repo="kindlegpt-notesenhancer">kindlegpt-notesenhancer</a>
-            <span class="project-meta">Turns your Kindle highlights into tidy notes, improved by AI. <span class="project-stats">★ 15</span></span>
+            <a class="project-link" href="https://github.com/mingolladaniele/minute" target="_blank" rel="noopener noreferrer"
+              data-umami-event="project_click" data-umami-event-repo="minute">
+              <span class="project-title">minute<svg class="project-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" /></svg></span>
+              <span class="project-stars"><svg class="star" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.2l1.75 3.6 3.95.55-2.87 2.77.7 3.93L8 11.2l-3.53 1.85.7-3.93L2.3 6.35l3.95-.55Z" /></svg><span class="visually-hidden">GitHub stars: </span>3</span>
+              <span class="project-desc">Takes notes of your calls for you, privately on your own computer.</span>
+            </a>
           </li>
           <li>
-            <a href="https://github.com/mingolladaniele/focusdot" target="_blank" rel="noopener noreferrer"
-              data-umami-event="project_click" data-umami-event-repo="focusdot">focusdot</a>
-            <span class="project-meta">A quiet focus timer for Windows that helps you work in short sessions. <span class="project-stats">★ 2</span></span>
+            <a class="project-link" href="https://github.com/mingolladaniele/focusdot" target="_blank" rel="noopener noreferrer"
+              data-umami-event="project_click" data-umami-event-repo="focusdot">
+              <span class="project-title">focusdot<svg class="project-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" /></svg></span>
+              <span class="project-stars"><svg class="star" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.2l1.75 3.6 3.95.55-2.87 2.77.7 3.93L8 11.2l-3.53 1.85.7-3.93L2.3 6.35l3.95-.55Z" /></svg><span class="visually-hidden">GitHub stars: </span>2</span>
+              <span class="project-desc">A quiet focus timer for Windows that helps you work in short sessions.</span>
+            </a>
           </li>
         </ul>
-        <p class="projects-more"><a href="https://github.com/mingolladaniele" target="_blank" rel="noopener noreferrer" data-umami-event="projects_github_more">More on my GitHub →</a></p>
+        <p class="projects-more"><a href="https://github.com/mingolladaniele" target="_blank" rel="noopener noreferrer" data-umami-event="projects_github_more">More on my GitHub<svg class="more-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a></p>
       </section>
 
       <section id="contact" aria-labelledby="contact-heading">
-        <h2 id="contact-heading">Contact</h2>
+        <h2 id="contact-heading" class="section-label">Contact</h2>
         <ul class="contact-rows">
           <li>
             <span class="contact-kind">Email</span>
-            <a href="mailto:danielemingolla98ta@gmail.com"
+            <a data-mail-user="danielemingolla98ta" data-mail-domain="gmail.com"
               data-umami-event="contact_email">danielemingolla98ta@gmail.com</a>
           </li>
           <li>
@@ -167,27 +209,28 @@
             <a href="https://github.com/mingolladaniele" target="_blank" rel="noopener noreferrer"
               data-umami-event="social_github" data-umami-event-source="contact">mingolladaniele</a>
           </li>
+          <li>
+            <span class="contact-kind">YouTube</span>
+            <a href="https://www.youtube.com/channel/UCI3hH6hEUl8cYjUhF8u1_ag" target="_blank" rel="noopener noreferrer"
+              data-umami-event="social_youtube" data-umami-event-source="contact">Channel</a>
+          </li>
         </ul>
       </section>
     </main>
 
     <footer class="site-footer">
-      <ul class="footer-links">
-        <li><a href="https://github.com/mingolladaniele" target="_blank" rel="noopener noreferrer"
-            data-umami-event="social_github" data-umami-event-source="footer">GitHub</a></li>
-        <li><a href="https://linkedin.com/in/daniele-mingolla" target="_blank" rel="noopener noreferrer"
-            data-umami-event="contact_linkedin" data-umami-event-source="footer">LinkedIn</a></li>
-        <li><a href="https://www.youtube.com/channel/UCI3hH6hEUl8cYjUhF8u1_ag" target="_blank" rel="noopener noreferrer"
-            data-umami-event="social_youtube" data-umami-event-source="footer">YouTube</a></li>
-        <li><a href="./assets/cv/Daniele_Mingolla_Resume_no_phn.pdf" target="_blank" rel="noopener noreferrer"
-            data-umami-event="resume_download" data-umami-event-source="footer">Resume</a></li>
-      </ul>
-      <p class="copyright">&copy; <span id="year"></span> Daniele Mingolla</p>
+      <a href="./assets/cv/Daniele_Mingolla_Resume_no_phn.pdf" target="_blank" rel="noopener noreferrer"
+        data-umami-event="resume_download" data-umami-event-source="footer">Resume (PDF)</a>
+      <p class="copyright">&copy; <span id="year">2026</span> Daniele Mingolla</p>
     </footer>
   </div>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.querySelectorAll('[data-mail-user]').forEach((a) => {
+      a.href = 'mailto:' + a.dataset.mailUser + '@' + a.dataset.mailDomain;
+    });
 
     (() => {
       const source = new URLSearchParams(location.search).get('src');
