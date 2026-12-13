@@ -37,7 +37,7 @@
 <body>
   <main>
     <h1>Home refresh, live vs latest</h1>
-    <p>Branch <code>ui/home-refresh</code>, local preview only, light theme only. Left is the live site at danielemingolla.com today, right is the latest version: venue first in Talks, the pitch sentence alone under the name (the proof list is gone because one-mcp, FOSDEM, Open Source Experience and yLearner already sit in Projects and Talks), projects ordered by relevance with glance in place of focusdot, stars only from 10 up, hairlines only between sections. Open the page at <a href="../">the preview root</a> and the worst case at <a href="worst-case.html">worst-case.html</a>.</p>
+    <p>Branch <code>ui/home-refresh</code>, local preview only, light theme only. Left is the live site at danielemingolla.com today, right is the latest version: venue first in Talks, the pitch sentence alone under the name (the proof list is gone because one-mcp, FOSDEM, Open Source Experience and yLearner already sit in Projects and Talks), projects ordered by relevance with glance in place of focusdot, no GitHub star counts, hairlines only between sections. Open the page at <a href="../">the preview root</a> and the worst case at <a href="worst-case.html">worst-case.html</a>.</p>
 
     <h2>Numbers</h2>
     <table>
@@ -56,7 +56,7 @@
         <tr><td>Gap from pitch to the Talks rule</td><td>n/a</td><td>40px, same as between all other sections</td></tr>
         <tr><td>CLS, Slow 4G, no cache, 390 and 1440</td><td>0 and 0</td><td>0 and 0</td></tr>
         <tr><td>Contrast, pitch and venues</td><td>n/a</td><td>15.05:1</td></tr>
-        <tr><td>Contrast, talk titles, descriptions, labels, stars</td><td>n/a</td><td>6.29:1</td></tr>
+        <tr><td>Contrast, talk titles, descriptions, labels</td><td>n/a</td><td>6.29:1</td></tr>
         <tr><td>Contrast, accent links</td><td>n/a</td><td>6.61:1</td></tr>
         <tr><td>Horizontal overflow at 320, 390, 1280, worst case included</td><td>n/a</td><td>none</td></tr>
       </tbody>
@@ -87,7 +87,7 @@
     </div>
 
     <h2>Worst case, latest</h2>
-    <p>A 63 character venue, a 150 character talk title, a one letter venue, 12 projects with 74 character slugs, star counts from 0 to 99,999 (counts under 10 hidden), a missing description, mixed scripts, and a 63 character email. No horizontal overflow at 1280, 390 or 320px. With an empty talk list the whole section and its rule disappear.</p>
+    <p>A 63 character venue, a 150 character talk title, a one letter venue, 12 projects with 74 character slugs, a missing description, mixed scripts, and a 63 character email. No horizontal overflow at 1280, 390 or 320px. With an empty talk list the whole section and its rule disappear.</p>
     <div class="grid phones">
       <figure>
         <figcaption>Worst case, 1280</figcaption>
@@ -135,7 +135,7 @@
       <li>impeccable craft-floor: star and arrow glyphs became authored SVGs; mono kept only for star counts; one restrained terracotta accent.</li>
       <li>impeccable typeset: h1 to body ratio from 1.06 to 2.8; serif display with sans body; measure capped at 34rem; balance on headings, pretty on body.</li>
       <li>design-references-first: six reference sites collected before any change; warm paper and serif came from stephango, quiet rows from leerob and mxstbr.</li>
-      <li>make-interfaces-feel-better: whole project rows are block links with a hover arrow, so the project and header nav targets are 44px or taller; tabular numbers for stars; avatar outline at 10% black.</li>
+      <li>make-interfaces-feel-better: whole project rows are block links with a hover arrow, so the project and header nav targets are 44px or taller; avatar outline at 10% black.</li>
       <li>break-ui: worst case page with the Demo, Worst case and Empty talks toggle; led to wrapping the venue column instead of nowrap and overflow-wrap on slugs and email.</li>
       <li>fix-layout-shift: CLS measured on Slow 4G with cache off at 390 and 1440, 0 before and 0 after; type variant set before first paint so the font never swaps after load.</li>
     </ul>
