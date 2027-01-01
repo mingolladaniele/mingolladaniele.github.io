@@ -123,7 +123,6 @@
               data-umami-event="work_click" data-umami-event-company="kabilio">
               <span class="work-org">Kabilio<svg class="work-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" /></svg></span>
               <span class="work-role">Senior AI Engineer</span>
-              <span class="work-years">2026&ndash;now</span>
             </a>
           </li>
           <li>
@@ -131,7 +130,6 @@
               data-umami-event="work_click" data-umami-event-company="opennebula">
               <span class="work-org">OpenNebula<svg class="work-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" /></svg></span>
               <span class="work-role">AI Engineer</span>
-              <span class="work-years">2025&ndash;2026</span>
             </a>
           </li>
           <li>
@@ -139,7 +137,6 @@
               data-umami-event="work_click" data-umami-event-company="glovo">
               <span class="work-org">Glovo<svg class="work-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" /></svg></span>
               <span class="work-role">Data Scientist</span>
-              <span class="work-years">2024&ndash;2025</span>
             </a>
           </li>
           <li>
@@ -147,7 +144,6 @@
               data-umami-event="work_click" data-umami-event-company="socialpoint">
               <span class="work-org">SocialPoint<svg class="work-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" /></svg></span>
               <span class="work-role">Data Scientist</span>
-              <span class="work-years">2023&ndash;2024</span>
             </a>
           </li>
           <li>
@@ -155,7 +151,6 @@
               data-umami-event="work_click" data-umami-event-company="amazon">
               <span class="work-org">Amazon<svg class="work-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" /></svg></span>
               <span class="work-role">Data Engineer</span>
-              <span class="work-years">2022</span>
             </a>
           </li>
         </ul>
@@ -210,14 +205,12 @@
       <section id="contact" aria-labelledby="contact-heading">
         <h2 id="contact-heading" class="section-label">Contact</h2>
         <ul class="contact-rows">
-          <li class="contact-email">
+          <li>
             <a class="contact-link" data-mail-user="danielemingolla98ta" data-mail-domain="gmail.com"
               data-umami-event="contact_email">
               <span class="contact-kind">Email</span>
               <span class="contact-value">danielemingolla98ta@gmail.com</span>
             </a>
-            <button class="copy-email" type="button" hidden><span class="copy-label"><span class="copy-text">Copy</span><span class="visually-hidden"> email address</span></span></button>
-            <p class="copy-status visually-hidden" role="status"></p>
           </li>
           <li>
             <a class="contact-link" href="https://linkedin.com/in/daniele-mingolla" target="_blank" rel="noopener noreferrer"
@@ -257,34 +250,6 @@
     document.querySelectorAll('[data-mail-user]').forEach((a) => {
       a.href = 'mailto:' + a.dataset.mailUser + '@' + a.dataset.mailDomain;
     });
-
-    (() => {
-      const link = document.querySelector('.contact-email .contact-link');
-      const button = document.querySelector('.copy-email');
-      const text = button.querySelector('.copy-text');
-      const status = document.querySelector('.copy-status');
-      let resetTimer;
-
-      const show = (label, message, failed) => {
-        text.textContent = label;
-        status.textContent = message;
-        status.classList.toggle('visually-hidden', !failed);
-      };
-
-      button.hidden = false;
-      button.addEventListener('click', async () => {
-        clearTimeout(resetTimer);
-        show('Copy', '', false);
-        try {
-          await navigator.clipboard.writeText(link.dataset.mailUser + '@' + link.dataset.mailDomain);
-          show('Copied', 'Email address copied', false);
-          resetTimer = setTimeout(show, 2000, 'Copy', '', false);
-        } catch {
-          getSelection().selectAllChildren(link.querySelector('.contact-value'));
-          show('Copy', 'Could not copy automatically. The address is selected, so you can copy it yourself.', true);
-        }
-      });
-    })();
 
     (() => {
       const source = new URLSearchParams(location.search).get('src');

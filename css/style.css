@@ -66,16 +66,6 @@ body {
   }
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .skip-link {
   position: absolute;
   top: 0.75rem;
@@ -219,8 +209,7 @@ a:hover {
   text-decoration-color: currentColor;
 }
 
-a:focus-visible,
-button:focus-visible {
+a:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
   border-radius: 2px;
@@ -375,7 +364,7 @@ section:has(> .talk-list:empty) {
 /* Work */
 .work-link {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0 1rem;
   align-items: baseline;
   padding: 0.5625rem 0;
@@ -394,14 +383,6 @@ section:has(> .talk-list:empty) {
 }
 
 .work-role {
-  grid-row: 2;
-  grid-column: 1 / -1;
-  color: var(--color-ink-2);
-}
-
-.work-years {
-  font-size: 0.9375rem;
-  font-variant-numeric: tabular-nums;
   color: var(--color-ink-2);
 }
 
@@ -425,11 +406,7 @@ section:has(> .talk-list:empty) {
 
 @media (min-width: 34rem) {
   .work-link {
-    grid-template-columns: 8.5rem minmax(0, 1fr) auto;
-  }
-
-  .work-role {
-    grid-area: auto;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
   }
 
   .education {
@@ -527,13 +504,6 @@ a:focus-visible .work-arrow {
 }
 
 /* Contact */
-.contact-email {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 0 0.75rem;
-}
-
 .contact-link {
   display: grid;
   padding: 0.5625rem 0;
@@ -556,39 +526,6 @@ a:focus-visible .work-arrow {
 
 .contact-link:hover .contact-value {
   text-decoration-color: currentColor;
-}
-
-.copy-email {
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 0.8125rem;
-  color: var(--color-ink-2);
-  cursor: pointer;
-}
-
-.copy-label {
-  display: block;
-  min-width: 4rem;
-  padding: 0.1875rem 0.5rem;
-  border: 1px solid var(--color-rule);
-  border-radius: 6px;
-  transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out);
-}
-
-.copy-email:hover .copy-label {
-  border-color: currentColor;
-  color: var(--color-accent);
-}
-
-.copy-status {
-  flex-basis: 100%;
-  margin: 0 0 0.5rem;
-  font-size: 0.875rem;
-  color: var(--color-ink-2);
 }
 
 @media (min-width: 34rem) {
