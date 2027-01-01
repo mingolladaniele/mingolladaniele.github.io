@@ -132,9 +132,10 @@ body {
 }
 
 .site-nav {
+  --nav-gap: 0.875rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.25rem;
+  gap: 0 var(--nav-gap);
   font-size: 0.9375rem;
 }
 
@@ -148,6 +149,32 @@ body {
 
 .site-nav a:hover {
   color: var(--color-ink);
+}
+
+/* The resume opens a file, the other nav links jump within the page */
+.site-nav .nav-file {
+  color: var(--color-ink);
+}
+
+.site-nav .nav-file:hover,
+.site-nav .nav-file:focus-visible {
+  color: var(--color-accent);
+}
+
+.nav-file::before {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 0.875rem;
+  margin-right: var(--nav-gap);
+  vertical-align: -0.1em;
+  background: var(--color-rule);
+}
+
+@media (min-width: 34rem) {
+  .site-nav {
+    --nav-gap: 1.25rem;
+  }
 }
 
 /* Base type */
@@ -266,11 +293,6 @@ main section + section {
   list-style: none;
 }
 
-.work-list > li,
-.contact-rows > li {
-  padding: 0.3125rem 0;
-}
-
 .talk-list > li + li,
 .project-list > li + li {
   margin-top: 0.75rem;
@@ -321,37 +343,58 @@ section:has(> .talk-list:empty) {
   color: var(--color-accent);
 }
 
-.talk-link:hover .talk-arrow,
-.talk-link:focus-visible .talk-arrow {
-  opacity: 1;
-  transform: none;
-}
-
 /* Work */
-.work-list > li {
+.work-link {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0 1rem;
-}
-
-.work-org {
-  font-weight: 600;
+  align-items: baseline;
+  padding: 0.5625rem 0;
   color: var(--color-ink);
   text-decoration: none;
 }
 
-a.work-org:hover {
+.work-org {
+  font-weight: 600;
+  transition: color 150ms var(--ease-out);
+}
+
+.work-link:hover .work-org,
+.work-link:focus-visible .work-org {
   color: var(--color-accent);
-  text-decoration: underline;
 }
 
 .work-role {
   color: var(--color-ink-2);
 }
 
+.education {
+  margin-top: 0.75rem;
+  padding-top: 1.125rem;
+  border-top: 1px dashed var(--color-rule);
+}
+
+.education-label {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--color-ink-2);
+}
+
+.education-degrees {
+  margin: 0;
+  color: var(--color-ink-2);
+}
+
 @media (min-width: 34rem) {
-  .work-list > li {
+  .work-link {
     grid-template-columns: 8.5rem minmax(0, 1fr);
+  }
+
+  .education {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 0 1rem;
     align-items: baseline;
   }
 }
@@ -378,6 +421,8 @@ a.work-org:hover {
 
 .project-arrow,
 .talk-arrow,
+.work-arrow,
+.nav-arrow,
 .more-arrow {
   display: inline-block;
   width: 0.75em;
@@ -392,8 +437,10 @@ a.work-org:hover {
 }
 
 .project-arrow,
-.talk-arrow {
-  opacity: 0;
+.talk-arrow,
+.work-arrow,
+.nav-arrow {
+  opacity: 0.5;
   transform: translate(-3px, 3px);
   transition: opacity 150ms var(--ease-out), transform 200ms var(--ease-out);
 }
@@ -410,8 +457,14 @@ a.work-org:hover {
   color: var(--color-accent);
 }
 
-.project-link:hover .project-arrow,
-.project-link:focus-visible .project-arrow {
+a:hover .nav-arrow,
+a:focus-visible .nav-arrow,
+a:hover .project-arrow,
+a:focus-visible .project-arrow,
+a:hover .talk-arrow,
+a:focus-visible .talk-arrow,
+a:hover .work-arrow,
+a:focus-visible .work-arrow {
   opacity: 1;
   transform: none;
 }
@@ -433,19 +486,32 @@ a.work-org:hover {
 }
 
 /* Contact */
+.contact-link {
+  display: grid;
+  padding: 0.5625rem 0;
+  text-decoration: none;
+}
+
 .contact-kind {
-  display: block;
   font-size: 0.8125rem;
   color: var(--color-ink-2);
 }
 
-.contact-rows a {
+.contact-value {
+  justify-self: start;
   overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklch, currentColor 40%, transparent);
+  transition: text-decoration-color 150ms var(--ease-out);
+}
+
+.contact-link:hover .contact-value {
+  text-decoration-color: currentColor;
 }
 
 @media (min-width: 34rem) {
-  .contact-rows > li {
-    display: grid;
+  .contact-link {
     grid-template-columns: 8.5rem minmax(0, 1fr);
     gap: 0 1rem;
     align-items: baseline;
