@@ -338,27 +338,9 @@ section:has(> .talk-list:empty) {
   text-wrap: pretty;
 }
 
-.talk-format {
-  font-size: 0.8125rem;
-  color: var(--color-ink-2);
-}
-
 .talk-link:hover .talk-venue,
 .talk-link:focus-visible .talk-venue {
   color: var(--color-accent);
-}
-
-@media (min-width: 34rem) {
-  .talk-link {
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 1rem;
-    align-items: baseline;
-  }
-
-  .talk-title {
-    grid-row: 2;
-    grid-column: 1 / -1;
-  }
 }
 
 /* Work */
